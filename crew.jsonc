@@ -9,11 +9,11 @@
   "tasks": [
     {
       // Task identifier
-      "name": "elabore_um_resumo_didtico_task",
+      "name": "tarefa_criar_resumo_didatico",
 
       // What the task should accomplish
       // Use {placeholder} inputs here; crewai run prompts for missing values
-      "description": "Elabore um resumo did\u00e1tico sobre analise de dados, DP-900 para alunos iniciantes em tecnologia. O texto deve ser escrito em linguagem simples e acolhedora, evitar termos excessivamente t\u00e9cnicos (explique quando necess\u00e1rio), usar exemplos pr\u00e1ticos e, se poss\u00edvel, analogias relacionadas ao dia a dia. Inclua uma breve defini\u00e7\u00e3o do tema, explique por que ele \u00e9 importante e forne\u00e7a pelo menos dois exemplos de aplica\u00e7\u00e3o pr\u00e1tica.",
+      "description": "Elabore um resumo did\u00e1tico sobre {topic} para alunos iniciantes em tecnologia. O texto deve ser escrito em linguagem simples e acolhedora, evitar termos excessivamente t\u00e9cnicos (explique quando necess\u00e1rio), usar exemplos pr\u00e1ticos e, se poss\u00edvel, analogias relacionadas ao dia a dia. Inclua uma breve defini\u00e7\u00e3o do tema, explique por que ele \u00e9 importante e forne\u00e7a pelo menos dois exemplos de aplica\u00e7\u00e3o pr\u00e1tica.",
 
       // Clear definition of what the output should look like
       "expected_output": "Markdown estruturado, com t\u00f3picos bem definidos, linguagem acess\u00edvel e exemplos pr\u00e1ticos. Sempre responda em Portugu\u00eas (Brasil). N\u00e3o use marca\u00e7\u00f5es de snippets de c\u00f3digo no in\u00edcio/fim do arquivo de sa\u00edda, por exemplo ```markdown.",
@@ -42,7 +42,7 @@
       // "security_config": {},
 
       // Which agent handles this task
-      "agent": "expert_em_tecnologia_da_inform"
+      "agent": "agente_especialista_didatico"
 
       // "tools": [],
       // "human_input": false,
@@ -51,14 +51,14 @@
 ,
     {
       // Task identifier
-      "name": "crie_um_conjunto_de_task",
+      "name": "tarefa_gerar_exercicios",
 
       // What the task should accomplish
       // Use {placeholder} inputs here; crewai run prompts for missing values
       "description": "Crie um conjunto de exerc\u00edcios pr\u00e1ticos sobre {topic} com base no conte\u00fado do arquivo resumo_didatico.md, elaborado para alunos iniciantes em tecnologia. Inclua pelo menos 5 quest\u00f5es que explorem os principais pontos do resumo, utilizando diferentes formatos, como perguntas objetivas, situa\u00e7\u00f5es problema e desafios de associa\u00e7\u00e3o. As quest\u00f5es devem ser claras, contextualizadas e incentivar o racioc\u00ednio pr\u00e1tico.",
 
       // Clear definition of what the output should look like
-      "expected_output": "Arquivo em Markdown com pelo menos 5 exerc\u00edcios variados, bem explicados e adequados para    iniciantes. Sempre responda em Portugu\u00eas (Brasil). N\u00e3o use marca\u00e7\u00f5es de snippets de c\u00f3digo no in\u00edcio/fim do arquivo de sa\u00edda, por exemplo ```markdown.",
+      "expected_output": "Arquivo em Markdown com pelo menos 3 exerc\u00edcios variados, bem explicados e adequados para    iniciantes. Sempre responda em Portugu\u00eas (Brasil). N\u00e3o use marca\u00e7\u00f5es de snippets de c\u00f3digo no in\u00edcio/fim do arquivo de sa\u00edda, por exemplo ```markdown.",
 
       // Optional task guardrail(s) validate output before completion
       // Use "guardrail" for one rule or "guardrails" for many
@@ -84,7 +84,7 @@
       // "security_config": {},
 
       // Which agent handles this task
-      "agent": "criador_de_exerccios_prticos"
+      "agent": "agente_criador_exercicios"
 
       // "tools": [],
       // "human_input": false,
