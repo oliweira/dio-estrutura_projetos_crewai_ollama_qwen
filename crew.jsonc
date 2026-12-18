@@ -3,7 +3,7 @@
   "name": "estrutura_projetos_crewai_ollama_qwen",
 
   // Agents to include — each must have a matching agents/<name>.jsonc file
-  "agents": ["expert_em_tecnologia_da_inform", "criador_de_exerccios_prticos"],
+  "agents": ["agente_especialista_didatico", "agente_criador_exercicios"],
 
   // Task definitions — executed in order for sequential process
   "tasks": [
