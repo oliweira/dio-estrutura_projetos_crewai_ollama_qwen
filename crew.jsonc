@@ -1,0 +1,141 @@
+{
+  // Display name for this crew
+  "name": "estrutura_projetos_crewai_ollama_qwen",
+
+  // Agents to include — each must have a matching agents/<name>.jsonc file
+  "agents": ["expert_em_tecnologia_da_inform", "criador_de_exerccios_prticos"],
+
+  // Task definitions — executed in order for sequential process
+  "tasks": [
+    {
+      // Task identifier
+      "name": "elabore_um_resumo_didtico_task",
+
+      // What the task should accomplish
+      // Use {placeholder} inputs here; crewai run prompts for missing values
+      "description": "Elabore um resumo did\u00e1tico sobre analise de dados, DP-900 para alunos iniciantes em tecnologia. O texto deve ser escrito em linguagem simples e acolhedora, evitar termos excessivamente t\u00e9cnicos (explique quando necess\u00e1rio), usar exemplos pr\u00e1ticos e, se poss\u00edvel, analogias relacionadas ao dia a dia. Inclua uma breve defini\u00e7\u00e3o do tema, explique por que ele \u00e9 importante e forne\u00e7a pelo menos dois exemplos de aplica\u00e7\u00e3o pr\u00e1tica.",
+
+      // Clear definition of what the output should look like
+      "expected_output": "Markdown estruturado, com t\u00f3picos bem definidos, linguagem acess\u00edvel e exemplos pr\u00e1ticos. Sempre responda em Portugu\u00eas (Brasil). N\u00e3o use marca\u00e7\u00f5es de snippets de c\u00f3digo no in\u00edcio/fim do arquivo de sa\u00edda, por exemplo ```markdown.",
+
+      // Optional task guardrail(s) validate output before completion
+      // Use "guardrail" for one rule or "guardrails" for many
+      // Failed guardrails retry up to guardrail_max_retries times
+      // "guardrail": "Every factual claim needs context support.",
+      // "guardrails": [
+      //   "Every factual claim must be supported by context.",
+      //   "The answer must match the expected output format."
+      // ],
+      // "guardrail_max_retries": 2,
+
+      // Advanced task options:
+      // Docs: https://docs.crewai.com/concepts/tasks
+      // "type": "ConditionalTask",
+      // "condition": { "python": "my_project.conditions.should_run" },
+      // "output_json": { "python": "my_project.models.ReportOutput" },
+      // "output_pydantic": null,
+      // "response_model": null,
+      // "converter_cls": { "python": "my_project.converters.CustomConverter" },
+      // "markdown": false,
+      // "artifact": {"identifier": "report", "title": "Report", "kind": "markdown"},
+      // "input_files": { "brief": "data/brief.txt" },
+      // "security_config": {},
+
+      // Which agent handles this task
+      "agent": "expert_em_tecnologia_da_inform"
+
+      // "tools": [],
+      // "human_input": false,
+      // "async_execution": false
+    }
+,
+    {
+      // Task identifier
+      "name": "crie_um_conjunto_de_task",
+
+      // What the task should accomplish
+      // Use {placeholder} inputs here; crewai run prompts for missing values
+      "description": "Crie um conjunto de exerc\u00edcios pr\u00e1ticos sobre {topic} com base no conte\u00fado do arquivo resumo_didatico.md, elaborado para alunos iniciantes em tecnologia. Inclua pelo menos 5 quest\u00f5es que explorem os principais pontos do resumo, utilizando diferentes formatos, como perguntas objetivas, situa\u00e7\u00f5es problema e desafios de associa\u00e7\u00e3o. As quest\u00f5es devem ser claras, contextualizadas e incentivar o racioc\u00ednio pr\u00e1tico.",
+
+      // Clear definition of what the output should look like
+      "expected_output": "Arquivo em Markdown com pelo menos 5 exerc\u00edcios variados, bem explicados e adequados para    iniciantes. Sempre responda em Portugu\u00eas (Brasil). N\u00e3o use marca\u00e7\u00f5es de snippets de c\u00f3digo no in\u00edcio/fim do arquivo de sa\u00edda, por exemplo ```markdown.",
+
+      // Optional task guardrail(s) validate output before completion
+      // Use "guardrail" for one rule or "guardrails" for many
+      // Failed guardrails retry up to guardrail_max_retries times
+      // "guardrail": "Every factual claim needs context support.",
+      // "guardrails": [
+      //   "Every factual claim must be supported by context.",
+      //   "The answer must match the expected output format."
+      // ],
+      // "guardrail_max_retries": 2,
+
+      // Advanced task options:
+      // Docs: https://docs.crewai.com/concepts/tasks
+      // "type": "ConditionalTask",
+      // "condition": { "python": "my_project.conditions.should_run" },
+      // "output_json": { "python": "my_project.models.ReportOutput" },
+      // "output_pydantic": null,
+      // "response_model": null,
+      // "converter_cls": { "python": "my_project.converters.CustomConverter" },
+      // "markdown": false,
+      // "artifact": {"identifier": "report", "title": "Report", "kind": "markdown"},
+      // "input_files": { "brief": "data/brief.txt" },
+      // "security_config": {},
+
+      // Which agent handles this task
+      "agent": "criador_de_exerccios_prticos"
+
+      // "tools": [],
+      // "human_input": false,
+      // "async_execution": false
+    }
+
+  ],
+
+  // Execution process
+  // "sequential" — tasks run in order, each receiving prior task outputs
+  // "hierarchical" — a manager agent delegates tasks (requires manager_llm)
+  "process": "sequential",
+
+  // Enable verbose logging during execution
+  "verbose": true,
+
+  // Enable crew memory — persists context and learnings across tasks
+  "memory": false,
+
+  // Automatically plan the execution strategy before running tasks
+  // "planning": false,
+
+  // LLM for the planning step (used when planning is true)
+  // "planning_llm": "openai/gpt-4o",
+
+  // LLM for the manager agent (required when process is "hierarchical")
+  // "manager_llm": "openai/gpt-4o",
+
+  // Crew-level LLM fields also accept object form for custom endpoints
+  // "chat_llm": {"model": "llama3", "provider": "ollama", "base_url": "http://localhost:11434"},
+
+  // Advanced crew options:
+  // Docs: https://docs.crewai.com/concepts/crews
+  // For hierarchical crews, manager_agent can reference an agents/<name>.jsonc file
+  // that is not included in the "agents" list.
+  // "manager_agent": "expert_em_tecnologia_da_inform",
+  // "before_kickoff_callbacks": [{"python": "my_project.callbacks.before_kickoff"}],
+  // "after_kickoff_callbacks": [{"python": "my_project.callbacks.after_kickoff"}],
+  // "function_calling_llm": "openai/gpt-4o-mini",
+  // "max_rpm": null,
+  // "cache": true,
+  // "knowledge_sources": [],
+  // "embedder": {},
+  // "output_log_file": "crew.log",
+  // "stream": false,
+  // "tracing": false,
+  // "security_config": {},
+
+  // Optional runtime input defaults.
+  // Use {placeholder} in agent or task text, for example:
+  // "description": "Research {topic} and write a brief"
+  // `crewai run` prompts for any placeholders missing from this object.
+  "inputs": {}
+}
